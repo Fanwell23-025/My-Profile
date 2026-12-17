@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joshua Fanwell Nchime — Business Intelligence &amp; Data Analytics</title>
+<meta name="description" content="Business Intelligence and Data Analytics specialist in Francistown, Botswana. Process mapping, KPI design, data modelling, Power BI dashboards and full-stack data systems.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Joshua Fanwell Nchime — Business Intelligence &amp; Data Analytics">
+<meta property="og:description" content="I build the analytical layer on top of the data you already have.">
+<meta property="og:type" content="profile">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.0.18/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/index.css">
+<style>
+  :root{
+    --bg:#0a0e14;
+    --bg-2:#0f141d;
+    --surface:rgba(255,255,255,.028);
+    --surface-2:rgba(255,255,255,.055);
+    --border:rgba(255,255,255,.085);
+    --border-strong:rgba(255,255,255,.16);
+    --text:#e7eef5;
+    --muted:#8a97a8;
+    --muted-2:#657284;
+    --accent:#5eead4;
+    --accent-dim:rgba(94,234,212,.14);
+    --accent-2:#fcd34d;
+
+    --font-display:"Space Grotesk","Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    --font-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --font-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+
+    --fs-xs:clamp(.72rem,.69rem + .15vw,.8rem);
+    --fs-sm:clamp(.84rem,.8rem + .2vw,.93rem);
+    --fs-base:clamp(.98rem,.93rem + .28vw,1.08rem);
+    --fs-lg:clamp(1.12rem,1rem + .55vw,1.38rem);
+    --fs-xl:clamp(1.45rem,1.2rem + 1.1vw,2.1rem);
+    --fs-2xl:clamp(2rem,1.5rem + 2.2vw,3.1rem);
+    --fs-3xl:clamp(2.3rem,1.7rem + 3.1vw,4.05rem);
+
+    --sp-xs:clamp(.5rem,.4rem + .5vw,.75rem);
+    --sp-sm:clamp(.75rem,.6rem + .75vw,1.1rem);
+    --sp-md:clamp(1rem,.8rem + 1vw,1.5rem);
+    --sp-lg:clamp(1.5rem,1.2rem + 1.5vw,2.25rem);
+    --sp-xl:clamp(2.25rem,1.7rem + 2.6vw,3.5rem);
+    --sp-2xl:clamp(3.5rem,2.4rem + 4.4vw,6rem);
+
+    --r-sm:8px; --r-md:14px; --r-lg:20px;
+    --ease:cubic-bezier(.4,0,.2,1);
+    --ease-out:cubic-bezier(.16,1,.3,1);
+    --maxw:1120px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:var(--font-body);font-size:var(--fs-base);line-height:1.65;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(60rem 40rem at 78% -10%,rgba(94,234,212,.09),transparent 60%),
+      radial-gradient(44rem 34rem at 6% 8%,rgba(99,102,241,.10),transparent 62%);
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3,h4{font-family:var(--font-display);line-height:1.1;letter-spacing:-.025em;margin:0;text-wrap:balance}
+  p{margin:0;text-wrap:pretty}
+  ul{margin:0;padding:0;list-style:none}
+
+  .wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(1.1rem,4vw,2rem)}
+  .section{position:relative;z-index:1;padding-block:var(--sp-2xl);scroll-margin-top:72px}
+  .rule{border:0;border-top:1px solid var(--border);margin:0}
+
+  .skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#06261f;padding:.7rem 1.1rem;border-radius:0 0 var(--r-sm) 0;font-weight:600;z-index:100}
+  .skip:focus{left:0}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,14,20,.72);backdrop-filter:blur(14px) saturate(160%);
+    border-bottom:1px solid transparent;transition:border-color .3s var(--ease),background .3s var(--ease);
+  }
+  .nav.stuck{border-bottom-color:var(--border)}
+  .nav__inner{display:flex;align-items:center;gap:var(--sp-md);min-height:62px}
+  .brand{display:flex;align-items:center;gap:.6rem;font-family:var(--font-display);font-weight:700;letter-spacing:-.02em;text-decoration:none;font-size:.98rem}
+  .brand__mark{
+    width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;
+    background:linear-gradient(145deg,var(--accent),#38bdf8);color:#04231d;font-size:.82rem;font-weight:700;letter-spacing:-.04em;
+  }
+  .nav__links{display:flex;gap:.2rem;margin-left:auto;align-items:center}
+  .nav__links a{
+    text-decoration:none;color:var(--muted);font-size:var(--fs-sm);font-weight:500;
+    padding:.45rem .7rem;border-radius:999px;transition:color .2s var(--ease),background .2s var(--ease);
+  }
+  .nav__links a:hover{color:var(--text);background:var(--surface-2)}
+  .nav__cta{
+    margin-left:.4rem;text-decoration:none;font-size:var(--fs-sm);font-weight:600;
+    padding:.5rem 1rem;border-radius:999px;background:var(--accent);color:#06261f;
+    transition:transform .2s var(--ease-out),box-shadow .2s var(--ease);white-space:nowrap;
+  }
+  .nav__cta:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(94,234,212,.28)}
+  @media (max-width:760px){.nav__links a:not(.nav__cta){display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;z-index:1;padding-block:clamp(2.4rem,5.5vw,4.25rem) var(--sp-xl)}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.55rem;font-family:var(--font-mono);
+    font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);
+    background:var(--accent-dim);border:1px solid rgba(94,234,212,.22);
+    padding:.4rem .8rem;border-radius:999px;margin-bottom:var(--sp-md);
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+  .hero h1{font-size:var(--fs-3xl);font-weight:700;line-height:1.06;margin-bottom:var(--sp-sm)}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero__lede{font-size:var(--fs-lg);color:var(--muted);max-width:60ch;margin-bottom:var(--sp-sm)}
+  .hero__meta{font-size:var(--fs-sm);color:var(--muted-2);font-family:var(--font-mono);letter-spacing:.02em;margin-bottom:var(--sp-lg)}
+  .hero__actions{display:flex;flex-wrap:wrap;gap:.65rem}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;font-weight:600;
+    font-size:var(--fs-sm);padding:.72rem 1.3rem;border-radius:999px;min-height:44px;
+    border:1px solid var(--border-strong);color:var(--text);background:var(--surface);
+    transition:transform .2s var(--ease-out),background .2s var(--ease),border-color .2s var(--ease);
+  }
+  .btn:hover{transform:translateY(-2px);background:var(--surface-2);border-color:var(--accent)}
+  .btn--primary{background:var(--accent);color:#06261f;border-color:transparent}
+  .btn--primary:hover{background:#7df0dd;box-shadow:0 10px 26px rgba(94,234,212,.26)}
+  .btn svg{width:16px;height:16px;flex:none}
+
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;margin-top:var(--sp-xl)}
+  .stat{background:var(--bg-2);padding:var(--sp-md)}
+  .stat__num{font-family:var(--font-display);font-size:var(--fs-xl);font-weight:700;color:var(--accent);letter-spacing:-.03em;line-height:1}
+  .stat__label{font-size:var(--fs-xs);color:var(--muted);margin-top:.45rem;line-height:1.45}
+
+  /* ---------- headings ---------- */
+  .sec-head{margin-bottom:var(--sp-lg);max-width:66ch}
+  .sec-num{font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--accent);letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:.7rem}
+  .sec-head h2{font-size:var(--fs-2xl);font-weight:700;margin-bottom:.7rem}
+  .sec-head p{color:var(--muted);font-size:var(--fs-base)}
+
+  /* ---------- approach cards ---------- */
+  .cards{display:grid;grid-template-columns:1fr;gap:var(--sp-sm)}
+  @media (min-width:640px){.cards{grid-template-columns:repeat(2,1fr)}}
+  .card{
+    position:relative;background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--r-md);padding:var(--sp-md);overflow:hidden;
+    transition:transform .3s var(--ease-out),border-color .3s var(--ease),background .3s var(--ease);
+  }
+  .card:hover{transform:translateY(-4px);border-color:var(--border-strong);background:var(--surface-2)}
+  .card__step{font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--muted-2);letter-spacing:.1em}
+  .card h3{font-size:var(--fs-lg);font-weight:600;margin:.55rem 0 .6rem}
+  .card p{color:var(--muted);font-size:var(--fs-sm)}
+  .card__tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:var(--sp-sm)}
+  .tag{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.04em;color:var(--muted);background:rgba(255,255,255,.045);border:1px solid var(--border);padding:.22rem .5rem;border-radius:5px}
+
+  /* ---------- featured project ---------- */
+  .feature{
+    border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;background:var(--bg-2);
+  }
+  .feature__head{padding:var(--sp-lg);border-bottom:1px solid var(--border);background:linear-gradient(135deg,rgba(94,234,212,.07),transparent 65%)}
+  .feature__kicker{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2);margin-bottom:.8rem}
+  .feature__head h3{font-size:var(--fs-xl);font-weight:700;margin-bottom:.6rem}
+  .feature__head p{color:var(--muted);max-width:68ch}
+  .feature__body{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--border)}
+  .feature__col{background:var(--bg-2);padding:var(--sp-md) var(--sp-lg)}
+  .feature__col h4{font-size:var(--fs-sm);text-transform:uppercase;letter-spacing:.1em;font-family:var(--font-mono);color:var(--muted-2);font-weight:500;margin-bottom:.85rem}
+  .ticks li{position:relative;padding-left:1.35rem;margin-bottom:.65rem;color:var(--muted);font-size:var(--fs-sm)}
+  .ticks li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--accent);opacity:.8}
+  .ticks strong{color:var(--text);font-weight:600}
+  .feature__foot{padding:var(--sp-md) var(--sp-lg);border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:.35rem}
+
+  /* ---------- project grid ---------- */
+  .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:var(--sp-sm);margin-top:var(--sp-lg)}
+  .proj{
+    display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--r-md);padding:var(--sp-md);text-decoration:none;
+    transition:transform .3s var(--ease-out),border-color .3s var(--ease),background .3s var(--ease);
+  }
+  .proj:hover{transform:translateY(-4px);border-color:var(--accent);background:var(--surface-2)}
+  .proj__top{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;margin-bottom:.6rem}
+  .proj h3{font-size:var(--fs-lg);font-weight:600}
+  .proj__arrow{color:var(--muted-2);transition:transform .3s var(--ease-out),color .3s var(--ease);flex:none}
+  .proj:hover .proj__arrow{transform:translate(3px,-3px);color:var(--accent)}
+  .proj p{color:var(--muted);font-size:var(--fs-sm);flex:1}
+  .proj__tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:var(--sp-sm)}
+
+  /* ---------- skills ---------- */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--sp-sm);align-items:start}
+  .skillset{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:var(--sp-md)}
+  .skillset h3{font-size:var(--fs-sm);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:500;margin-bottom:.9rem}
+  .skillset ul{display:flex;flex-wrap:wrap;gap:.4rem}
+  .skillset li{font-size:var(--fs-sm);color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--border);padding:.3rem .6rem;border-radius:6px}
+  .note{font-size:var(--fs-xs);color:var(--muted-2);margin-top:.85rem;font-style:italic}
+
+  /* ---------- education ---------- */
+  .edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--sp-lg);align-items:start}
+  .edu__card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:var(--sp-md)}
+  .edu__card h3{font-size:var(--fs-lg);font-weight:600;margin-bottom:.4rem}
+  .edu__meta{font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--accent);letter-spacing:.06em;margin-bottom:.9rem}
+  .years li{display:grid;grid-template-columns:4.2rem 1fr;gap:.6rem;padding:.6rem 0;border-top:1px solid var(--border);font-size:var(--fs-sm)}
+  .years li:first-child{border-top:0}
+  .years b{font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--muted-2);letter-spacing:.06em;padding-top:.15em;font-weight:500}
+  .years span{color:var(--muted)}
+
+  /* ---------- contact ---------- */
+  .contact{
+    border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-xl) var(--sp-lg);
+    background:linear-gradient(140deg,rgba(94,234,212,.08),rgba(99,102,241,.07) 70%,transparent);
+    text-align:center;
+  }
+  .contact h2{font-size:var(--fs-2xl);font-weight:700;margin-bottom:.7rem}
+  .contact p{color:var(--muted);max-width:52ch;margin-inline:auto;margin-bottom:var(--sp-lg)}
+  .contact__actions{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center}
+
+  footer{position:relative;z-index:1;border-top:1px solid var(--border);padding-block:var(--sp-lg)}
+  .foot{display:flex;flex-wrap:wrap;gap:var(--sp-sm);justify-content:space-between;align-items:center;font-size:var(--fs-xs);color:var(--muted-2)}
+  .foot a{color:var(--muted);text-decoration:none;transition:color .2s var(--ease)}
+  .foot a:hover{color:var(--accent)}
+
+  /* ---------- reveal ---------- */
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+  .rv.in{opacity:1;transform:none}
+  .rv-d1{transition-delay:.07s}.rv-d2{transition-delay:.14s}.rv-d3{transition-delay:.21s}.rv-d4{transition-delay:.28s}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+    .rv{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top"><span class="brand__mark">JN</span> Joshua F. Nchime</a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#approach">Approach</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a class="nav__cta" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <span class="eyebrow rv"><span class="dot"></span> Available for BI &amp; data analyst roles</span>
+      <h1 class="rv rv-d1">I build the analytical layer<br>on top of the data you <em>already have</em>.</h1>
+      <p class="hero__lede rv rv-d2">Business Intelligence &amp; Data Analytics specialist. I map how work actually moves, name the KPIs that matter, find the bottleneck — then ship the dashboard and the system behind it.</p>
+      <p class="hero__meta rv rv-d2">Francistown, Botswana · open to remote · BIDA final year</p>
+      <div class="hero__actions rv rv-d3">
+        <a class="btn btn--primary" href="mailto:Joshuafanwell180@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+          Email me
+        </a>
+        <a class="btn" href="https://github.com/Fanwell23-025" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.4 4.7 18.4 5 18.4 5c.6 1.7.2 2.9.1 3.2a4.6 4.6 0 0 1 1.2 3.2c0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="#work">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17h4V9H3zM10 17h4V4h-4zM17 17h4v-6h-4z"/></svg>
+          See the work
+        </a>
+      </div>
+
+      <div class="stats rv rv-d4">
+        <div class="stat"><div class="stat__num" data-count="10">10</div><div class="stat__label">Hospital departments process-mapped</div></div>
+        <div class="stat"><div class="stat__num" data-count="32">32</div><div class="stat__label">Document types audited for data quality</div></div>
+        <div class="stat"><div class="stat__num" data-count="25">25</div><div class="stat__label">Digital capture forms built and shipped</div></div>
+        <div class="stat"><div class="stat__num" data-count="6" data-suffix=" mo">6 mo</div><div class="stat__label">End-to-end production build, client-facing</div></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- APPROACH -->
+  <section class="section" id="approach">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-num">01 — Approach</span>
+        <h2>BI is a sequence, not a dashboard</h2>
+        <p>Most organisations already hold the data they need. What they lack is a layer that turns it into something a manager can act on before the meeting ends. This is the order I work in.</p>
+      </div>
+      <div class="cards">
+        <article class="card rv">
+          <span class="card__step">STEP 01</span>
+          <h3>Map the process</h3>
+          <p>Business process analysis before a single chart. I follow the paperwork and the handoffs to find where work queues, doubles back, or gets re-keyed — then write it down so everyone argues about the same picture.</p>
+          <div class="card__tags"><span class="tag">process mapping</span><span class="tag">bottleneck analysis</span><span class="tag">requirements</span></div>
+        </article>
+        <article class="card rv rv-d1">
+          <span class="card__step">STEP 02</span>
+          <h3>Model and move the data</h3>
+          <p>Relational and dimensional models, star schemas, warehouses. Pull from whatever sources exist, clean the missing values, duplicates and typos, and automate the refresh so the pipeline is not a person.</p>
+          <div class="card__tags"><span class="tag">SQL</span><span class="tag">star schema</span><span class="tag">ETL</span><span class="tag">Python</span></div>
+        </article>
+        <article class="card rv rv-d2">
+          <span class="card__step">STEP 03</span>
+          <h3>Build the analytical layer</h3>
+          <p>KPI definitions tied to real workflows, then Power BI and Microsoft Fabric dashboards for operational monitoring and executive review. Charts that answer a question someone actually asked.</p>
+          <div class="card__tags"><span class="tag">Power BI</span><span class="tag">Microsoft Fabric</span><span class="tag">KPI design</span></div>
+        </article>
+        <article class="card rv rv-d3">
+          <span class="card__step">STEP 04</span>
+          <h3>Make the numbers trustworthy</h3>
+          <p>A dashboard nobody believes is worse than none. Data quality audits, validation, lineage, role-based access and approval workflows so figures are reviewed before a board sees them — and locked afterwards.</p>
+          <div class="card__tags"><span class="tag">data quality</span><span class="tag">RBAC</span><span class="tag">row-level security</span><span class="tag">audit trail</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- WORK -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-num">02 — Selected work</span>
+        <h2>Shipped, not simulated</h2>
+        <p>A six-month industrial attachment with a referral hospital, plus independent builds. Code and further detail on <a href="https://github.com/Fanwell23-025" target="_blank" rel="noopener" style="color:var(--accent)">GitHub</a>.</p>
+      </div>
+
+      <article class="feature rv">
+        <div class="feature__head">
+          <div class="feature__kicker"><span>Featured case study</span><span style="color:var(--muted-2)">Jan–Jul 2026</span></div>
+          <h3>NRH Data Capture System</h3>
+          <p>A full-stack records and executive reporting platform built with Nyangabgwe Referral Hospital to replace paper patient records — and to give the Board of Directors reviewed KPI reporting for the first time. Delivered through Francistown Digital City, Botswana Accountancy College.</p>
+        </div>
+        <div class="feature__body">
+          <div class="feature__col">
+            <h4>The problem</h4>
+            <ul class="ticks">
+              <li>Patient records captured on paper across <strong>10 departments</strong> and <strong>32 document types</strong>, with no consistent structure between them.</li>
+              <li>No reliable way to report upward: executives were asking for figures the records could not produce.</li>
+              <li>Sensitive clinical data with no enforced access boundaries.</li>
+            </ul>
+          </div>
+          <div class="feature__col">
+            <h4>What I built</h4>
+            <ul class="ticks">
+              <li>A data quality audit producing a <strong>Data Quality Assessment Report</strong>, Data Issues Log and Data Requirements Specification — the basis for the system's data model.</li>
+              <li><strong>25 digital capture forms</strong> mirroring the original paper records, on Next.js 16, TypeScript and Supabase/PostgreSQL.</li>
+              <li>A <strong>four-tier RBAC model</strong> enforced with PostgreSQL Row-Level Security — access restricted at the database layer, not in application code.</li>
+              <li>Admin user management and real-time staff presence via Supabase Realtime.</li>
+            </ul>
+          </div>
+          <div class="feature__col">
+            <h4>The outcome</h4>
+            <ul class="ticks">
+              <li>A <strong>Board of Directors dashboard</strong> with a release-and-approval workflow and an immutability trigger that locks approved records — one reviewed source of truth.</li>
+              <li>Operational data sourced, cleaned and transformed in Python and SQL Server, published as interactive <strong>Power BI</strong> dashboards through Microsoft Fabric.</li>
+              <li>Diagnosed and fixed an RLS infinite-recursion fault and a date-logic defect that was skewing dashboard figures.</li>
+              <li>Presented to hospital stakeholders; a June 2026 review generated <strong>19 actionable items</strong>, all fed back into the build.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="feature__foot">
+          <span class="tag">Next.js 16</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span><span class="tag">Supabase RLS</span><span class="tag">Power BI</span><span class="tag">Microsoft Fabric</span><span class="tag">Python</span><span class="tag">SQL Server</span><span class="tag">Tailwind CSS</span>
+        </div>
+      </article>
+
+      <div class="projects">
+        <a class="proj rv" href="https://github.com/Fanwell23-025" target="_blank" rel="noopener">
+          <div class="proj__top">
+            <h3>DriveSmartBW</h3>
+            <svg class="proj__arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </div>
+          <p>AI-assisted practice platform for Botswana's DRTS Class B driving theory test. An SM-2 spaced-repetition scheduler adapts question sequencing to each learner's recall, so revision concentrates where it is weakest.</p>
+          <div class="proj__tags"><span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span></div>
+        </a>
+
+        <a class="proj rv rv-d1" href="https://github.com/Fanwell23-025" target="_blank" rel="noopener">
+          <div class="proj__top">
+            <h3>Hospital OCR Automation</h3>
+            <svg class="proj__arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </div>
+          <p>Python pipeline that extracts tabular data from scanned hospital PDFs and exports it to Excel, removing manual re-keying from the NRH digitisation effort and making historical records analysable.</p>
+          <div class="proj__tags"><span class="tag">Python</span><span class="tag">OCR</span><span class="tag">Pandas</span><span class="tag">Excel</span></div>
+        </a>
+
+        <a class="proj rv rv-d2" href="https://github.com/Fanwell23-025" target="_blank" rel="noopener">
+          <div class="proj__top">
+            <h3>Student AccomFinder</h3>
+            <svg class="proj__arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </div>
+          <p>Native Android app helping Gaborone students find accommodation, with 50 pre-loaded listings and local persistence. Built and tested to a working APK on a physical device.</p>
+          <div class="proj__tags"><span class="tag">Kotlin</span><span class="tag">Room</span><span class="tag">Navigation</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-num">03 — Capability</span>
+        <h2>Across the data lifecycle</h2>
+        <p>From collecting and cleaning messy records through to warehouses, predictive prototypes and the KPI a director reads on a Monday.</p>
+      </div>
+      <div class="skills">
+        <div class="skillset rv">
+          <h3>BI &amp; visualisation</h3>
+          <ul><li>Power BI</li><li>DAX</li><li>Power Query</li><li>Microsoft Fabric</li><li>KPI scorecards</li><li>Executive reporting</li><li>Excel</li><li>Data storytelling</li></ul>
+        </div>
+        <div class="skillset rv rv-d1">
+          <h3>Databases &amp; SQL</h3>
+          <ul><li>PostgreSQL</li><li>Oracle (SQL, PL/SQL)</li><li>SQL Server (T-SQL)</li><li>MySQL</li><li>Supabase</li><li>Stored procedures</li><li>Triggers</li><li>Query tuning</li></ul>
+        </div>
+        <div class="skillset rv rv-d2">
+          <h3>Modelling &amp; engineering</h3>
+          <ul><li>Dimensional modelling</li><li>Star schemas</li><li>Data warehousing</li><li>ETL / ELT</li><li>Data cleaning</li><li>Refresh automation</li><li>OCR extraction</li></ul>
+        </div>
+        <div class="skillset rv rv-d3">
+          <h3>Analytics &amp; ML</h3>
+          <ul><li>Python</li><li>Pandas</li><li>Scikit-learn</li><li>Matplotlib</li><li>Exploratory analysis</li><li>Forecasting</li><li>Classification</li><li>Model evaluation</li></ul>
+        </div>
+        <div class="skillset rv">
+          <h3>Governance &amp; security</h3>
+          <ul><li>Data quality audits</li><li>Lineage</li><li>Validation rules</li><li>RBAC design</li><li>Row-level security</li><li>Audit trails</li><li>Approval workflows</li></ul>
+        </div>
+        <div class="skillset rv rv-d1">
+          <h3>Full-stack</h3>
+          <ul><li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>FastAPI</li><li>Node.js APIs</li><li>Laravel</li><li>October CMS</li><li>Kotlin</li></ul>
+        </div>
+        <div class="skillset rv rv-d2">
+          <h3>Platform &amp; tooling</h3>
+          <ul><li>Git / GitHub</li><li>Docker</li><li>WSL 2</li><li>Supabase Auth</li><li>Supabase Realtime</li><li>Android Studio</li></ul>
+        </div>
+        <div class="skillset rv rv-d3">
+          <h3>Big data</h3>
+          <ul><li>HDFS</li><li>Apache Spark</li><li>Parquet</li><li>MongoDB</li><li>Partitioning</li><li>Distributed processing</li></ul>
+          <p class="note">Coursework and self-study — Big Data Analytics module, not yet production experience.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- EDUCATION -->
+  <section class="section" id="education">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-num">04 — Education</span>
+        <h2>Built on a BI degree, not a bootcamp</h2>
+      </div>
+      <div class="edu">
+        <div class="edu__card rv">
+          <h3>Bachelor of Business Intelligence &amp; Data Analytics</h3>
+          <p class="edu__meta">Botswana Accountancy College · Year 4, final year</p>
+          <p style="color:var(--muted);font-size:var(--fs-sm)">A four-year degree covering the full pipeline: business process analysis and BI fundamentals in first year, through database design, warehousing and Python, into big data, intelligent systems and BI strategy. The hospital build above was the industrial attachment.</p>
+        </div>
+        <ul class="years rv rv-d1">
+          <li><b>Year 4</b><span>Artificial Intelligence · Business Intelligence and Strategy</span></li>
+          <li><b>Year 3</b><span>Intelligent Systems · Big Data Analytics · Business Management</span></li>
+          <li><b>Year 2</b><span>Introduction to Data Analytics · Advanced Data Analytics · Database Design and Development · Data Warehousing · Python Programming · Research and Innovation</span></li>
+          <li><b>Year 1</b><span>Business Process Analysis · Fundamentals of Business Intelligence · Systems Development · Computer-Related Mathematics · Computer Technology · Web Design and Development</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="contact rv">
+        <h2>Let's talk about your data</h2>
+        <p>Open to BI analyst, data analyst and analytics engineering roles — in Botswana or fully remote. Happy to walk through the hospital build in detail.</p>
+        <div class="contact__actions">
+          <a class="btn btn--primary" href="mailto:Joshuafanwell180@gmail.com">Joshuafanwell180@gmail.com</a>
+          <a class="btn" href="tel:+26775177696">+267 75 177 696</a>
+          <a class="btn" href="https://github.com/Fanwell23-025" target="_blank" rel="noopener">github.com/Fanwell23-025</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Joshua Fanwell Nchime · Francistown, Botswana</span>
+    <span><a href="mailto:Joshuafanwell180@gmail.com">Email</a> · <a href="https://github.com/Fanwell23-025" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // sticky nav border
+  var nav = document.getElementById('nav');
+  var onScroll = function(){ nav.classList.toggle('stuck', window.scrollY > 8); };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  // reveals
+  var items = document.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  // stat count-up
+  var nums = document.querySelectorAll('[data-count]');
+  var runCount = function(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    var suffix = el.getAttribute('data-suffix') || '';
+    if (reduce) { el.textContent = target + suffix; return; }
+    var start = null, dur = 1100;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  };
+  if ('IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ runCount(e.target); io2.unobserve(e.target); }
+      });
+    }, {threshold:0.6});
+    nums.forEach(function(el){ io2.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
