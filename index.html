@@ -222,6 +222,17 @@
   .foot a{color:var(--muted);text-decoration:none;transition:color .2s var(--ease)}
   .foot a:hover{color:var(--accent)}
 
+
+  /* ---------- plain english ---------- */
+  .plain{max-width:68ch;display:grid;gap:var(--sp-sm)}
+  .plain p{color:var(--muted)}
+  .plain strong{color:var(--text);font-weight:600}
+  .compare{margin-top:var(--sp-lg);display:grid;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden}
+  .compare li{background:var(--bg-2);padding:var(--sp-sm) var(--sp-md);color:var(--muted);font-size:var(--fs-sm)}
+  .compare li span{color:var(--text);font-weight:600}
+  .compare .compare__me{background:linear-gradient(90deg,rgba(94,234,212,.10),transparent);color:var(--text);font-size:var(--fs-base)}
+  .compare .compare__me span{color:var(--accent)}
+
   /* ---------- reveal ---------- */
   .rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
   .rv.in{opacity:1;transform:none}
@@ -241,6 +252,7 @@
   <div class="wrap nav__inner">
     <a class="brand" href="#top"><span class="brand__mark">JN</span> Joshua F. Nchime</a>
     <nav class="nav__links" aria-label="Primary">
+      <a href="#plain">Start here</a>
       <a href="#lifecycle">Lifecycle</a>
       <a href="#work">Work</a>
       <a href="#projects">Projects</a>
@@ -284,10 +296,35 @@
 
   <hr class="rule">
 
+  <section class="section" id="plain">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-num">01 — In plain terms</span>
+        <h2>What this actually means</h2>
+        <p>If "business intelligence" doesn't mean much to you, start here. If it does, the next section is the same thing in technical terms.</p>
+      </div>
+
+      <div class="plain rv">
+        <p>Think about going to a clinic. The nurse writes your name and your details into a register book. At the end of the month somebody sits down with all those books and counts everything by hand to produce a report. It takes days. Books go missing. The numbers are often wrong.</p>
+        <p>Every organisation produces information while it works — a clinic records every patient, a shop every sale, a lodge every booking. But <strong>collecting information and understanding it are two different things.</strong> Most places collect a great deal and understand very little, because it sits in register books and filing cabinets where nobody can reach it. So the simple questions go unanswered: which department is busiest, which month loses money, which patients keep coming back.</p>
+        <p>My work is closing that gap. Designing how information gets captured as the work actually happens, storing it so it can be found and trusted, and turning it into reports that answer a manager's question in one look — instead of in two weeks.</p>
+      </div>
+
+      <ul class="compare rv rv-d1">
+        <li><span>An accountant</span> handles the money records.</li>
+        <li><span>An IT technician</span> fixes the computers and the network.</li>
+        <li><span>A developer</span> writes the software.</li>
+        <li class="compare__me"><span>I work out</span> what information an organisation should be collecting, make sure it gets collected properly, and turn it into answers management can act on.</li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="rule">
+
   <section class="section" id="lifecycle">
     <div class="wrap">
       <div class="sec-head rv">
-        <span class="sec-num">01 — The data lifecycle</span>
+        <span class="sec-num">02 — The data lifecycle</span>
         <h2>I work the whole cycle, not one slice of it</h2>
         <p>Most graduates can do one stage of this. Below is each stage, the role that normally owns it, and what I have actually built there — evidence rather than a list of modules.</p>
       </div>
@@ -343,7 +380,7 @@
   <section class="section" id="work">
     <div class="wrap">
       <div class="sec-head rv">
-        <span class="sec-num">02 — Case study</span>
+        <span class="sec-num">03 — Case study</span>
         <h2>What happens when the client says you built it wrong</h2>
         <p>The most useful thing I have done is not the system. It is what I did after the hospital told me the first version was aimed at the wrong level.</p>
       </div>
@@ -394,7 +431,7 @@
   <section class="section" id="projects">
     <div class="wrap">
       <div class="sec-head rv">
-        <span class="sec-num">03 — Other work</span>
+        <span class="sec-num">04 — Other work</span>
         <h2>Built, shipped, demonstrable</h2>
         <p>Live demos and code on <a href="https://github.com/Fanwell23-025" target="_blank" rel="noopener" style="color:var(--accent)">GitHub</a>.</p>
       </div>
@@ -453,7 +490,7 @@
   <section class="section" id="skills">
     <div class="wrap">
       <div class="sec-head rv">
-        <span class="sec-num">04 — Stack</span>
+        <span class="sec-num">05 — Stack</span>
         <h2>What I work with</h2>
       </div>
       <div class="skills">
@@ -499,7 +536,7 @@
   <section class="section" id="education">
     <div class="wrap">
       <div class="sec-head rv">
-        <span class="sec-num">05 — Education</span>
+        <span class="sec-num">06 — Education</span>
         <h2>Built on a BI degree, not a bootcamp</h2>
       </div>
       <div class="edu">
