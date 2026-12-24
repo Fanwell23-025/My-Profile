@@ -189,6 +189,10 @@
   .proj p{color:var(--muted);font-size:var(--fs-sm);flex:1}
   .proj__tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:var(--sp-sm)}
 
+  .proj--private{cursor:default}
+  .proj--private:hover{transform:none;border-color:var(--border);background:var(--surface)}
+  .proj__lock{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);border:1px solid var(--border);padding:.2rem .5rem;border-radius:5px;white-space:nowrap;flex:none;align-self:flex-start}
+
   /* ---------- skills ---------- */
   .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--sp-sm);align-items:start}
   .skillset{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:var(--sp-md)}
@@ -433,18 +437,18 @@
       <div class="sec-head rv">
         <span class="sec-num">04 — Other work</span>
         <h2>Built, shipped, demonstrable</h2>
-        <p>Live demos and code on <a href="https://github.com/Fanwell23-025" target="_blank" rel="noopener" style="color:var(--accent)">GitHub</a>.</p>
+        <p>Some of these run on client or hospital data, so their repositories stay private — I'm happy to walk through the code and architecture on request. Public work is on <a href="https://github.com/Fanwell23-025" target="_blank" rel="noopener" style="color:var(--accent)">GitHub</a>.</p>
       </div>
 
       <div class="projects">
-        <a class="proj rv" href="https://fanwell23-025.github.io/nrh-hospital-analytics/" target="_blank" rel="noopener">
+        <div class="proj proj--private rv">
           <div class="proj__top">
             <h3>Hospital Analytics Report</h3>
-            <svg class="proj__arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            <span class="proj__lock">Private repo</span>
           </div>
           <p>Power BI report built for three distinct hospital roles — superintendent, bed manager, head of A&amp;E — covering bed occupancy, nurse staffing and A&amp;E waiting times, with row-level security per role, a staffing what-if slider and 13-week forecasts. Fed by a Python pipeline that cleans simulated registers, logs every correction and loads a PostgreSQL star schema of 114,264 encounters. Usability-tested with three participants, mean SUS 67.5.</p>
           <div class="proj__tags"><span class="tag">Power BI</span><span class="tag">star schema</span><span class="tag">RLS</span><span class="tag">forecasting</span></div>
-        </a>
+        </div>
 
         <a class="proj rv rv-d1" href="https://fanwell23-025.github.io/icu-length-of-stay-prediction/" target="_blank" rel="noopener">
           <div class="proj__top">
@@ -455,32 +459,32 @@
           <div class="proj__tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">classification</span></div>
         </a>
 
-        <a class="proj rv rv-d2" href="https://github.com/Fanwell23-025" target="_blank" rel="noopener">
+        <div class="proj proj--private rv rv-d2">
           <div class="proj__top">
             <h3>DriveSmartBW</h3>
-            <svg class="proj__arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            <span class="proj__lock">Private repo</span>
           </div>
           <p>Practice platform for Botswana's DRTS Class B driving theory test. An SM-2 spaced-repetition scheduler adapts question sequencing to each learner's recall, so revision concentrates where it is weakest.</p>
           <div class="proj__tags"><span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span></div>
-        </a>
+        </div>
 
-        <a class="proj rv" href="https://github.com/Fanwell23-025" target="_blank" rel="noopener">
+        <div class="proj proj--private rv">
           <div class="proj__top">
             <h3>Hospital OCR Automation</h3>
-            <svg class="proj__arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            <span class="proj__lock">Private repo</span>
           </div>
           <p>Python pipeline that extracts tabular data from scanned hospital PDFs into Excel, removing manual re-keying from the digitisation effort and making historical paper records analysable.</p>
           <div class="proj__tags"><span class="tag">Python</span><span class="tag">OCR</span><span class="tag">Pandas</span></div>
-        </a>
+        </div>
 
-        <a class="proj rv rv-d1" href="https://github.com/Fanwell23-025" target="_blank" rel="noopener">
+        <div class="proj proj--private rv rv-d1">
           <div class="proj__top">
             <h3>Student AccomFinder</h3>
-            <svg class="proj__arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            <span class="proj__lock">Private repo</span>
           </div>
           <p>Native Android app helping Gaborone students find accommodation, with 50 pre-loaded listings and local persistence. Built and tested to a working APK on a physical device.</p>
           <div class="proj__tags"><span class="tag">Kotlin</span><span class="tag">Room</span><span class="tag">Navigation</span></div>
-        </a>
+        </div>
       </div>
     </div>
   </section>
